@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Athina Kolaiti — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f5f0e8; --bg2: #ede8de; --ink: #2a2520;
+      --muted: #8c8278; --accent: #9b7e5c; --line: #ddd8ce; --white: #faf8f4;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--ink); font-family: 'Jost', sans-serif; font-weight: 300; line-height: 1.75; overflow-x: hidden; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 3rem; background: rgba(245,240,232,0.95); backdrop-filter: blur(14px); border-bottom: 1px solid transparent; transition: border-color 0.4s; }
+    nav.scrolled { border-color: var(--line); }
+    .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-toggle { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; padding: 4px; }
+    .nav-toggle span { display: block; width: 22px; height: 1.5px; background: var(--ink); }
+
+    /* HERO */
+    #hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; max-width: 1000px; margin: 0 auto; padding: 9rem 3rem 5rem; opacity: 0; transform: translateY(30px); animation: fadeUp 1s ease 0.15s forwards; }
+    .hero-eyebrow { font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.4rem; }
+    .hero-name { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 8vw, 6.5rem); font-weight: 300; line-height: 1.05; letter-spacing: 0.02em; margin-bottom: 1.2rem; }
+    .hero-name span { font-style: italic; color: var(--muted); }
+    .hero-title { font-size: 0.82rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 2rem; }
+    .hero-divider { width: 40px; height: 1px; background: var(--accent); margin-bottom: 2rem; }
+    .hero-intro { max-width: 600px; font-size: 0.97rem; color: var(--muted); line-height: 1.9; margin-bottom: 2.5rem; }
+    .hero-cta { display: inline-flex; align-items: center; gap: 0.8rem; text-decoration: none; color: var(--ink); font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase; border-bottom: 1px solid var(--accent); padding-bottom: 0.25rem; transition: gap 0.3s, color 0.2s; }
+    .hero-cta:hover { gap: 1.4rem; color: var(--accent); }
+    .hero-contact { display: flex; gap: 1.5rem; margin-top: 3rem; flex-wrap: wrap; }
+    .hero-contact a { text-decoration: none; color: var(--muted); font-size: 0.76rem; letter-spacing: 0.08em; display: flex; align-items: center; gap: 0.5rem; transition: color 0.2s; }
+    .hero-contact a:hover { color: var(--accent); }
+    .hero-contact svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 1.5; flex-shrink: 0; }
+
+    /* SECTIONS */
+    .section-wrap { max-width: 1000px; margin: 0 auto; padding: 5rem 3rem; opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .section-wrap.visible { opacity: 1; transform: none; }
+    .section-header { margin-bottom: 3rem; }
+    .section-label { font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.6rem; }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 300; letter-spacing: 0.02em; line-height: 1.1; }
+    hr.full-rule { border: none; border-top: 1px solid var(--line); margin: 0 3rem; }
+
+    /* STRENGTHS */
+    .strengths-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; margin-top: 2rem; }
+    .strength-card { background: var(--white); border: 1px solid var(--line); padding: 1.5rem 1.4rem; border-radius: 2px; transition: border-color 0.3s, transform 0.3s; }
+    .strength-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .strength-icon { font-size: 1.3rem; margin-bottom: 0.6rem; }
+    .strength-title { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem; }
+    .strength-desc { font-size: 0.88rem; color: var(--muted); }
+
+    /* EXPERIENCE */
+    .exp-item { display: grid; grid-template-columns: 150px 1fr; gap: 2rem; padding: 2.2rem 0; border-top: 1px solid var(--line); }
+    .exp-item:last-child { border-bottom: 1px solid var(--line); }
+    .exp-date { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.3rem; }
+    .exp-company { font-size: 0.82rem; color: var(--muted); }
+    .exp-role { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 400; margin-bottom: 0.8rem; line-height: 1.2; }
+    .exp-bullets { list-style: none; }
+    .exp-bullets li { font-size: 0.88rem; color: var(--muted); padding: 0.22rem 0 0.22rem 1.1rem; position: relative; }
+    .exp-bullets li::before { content: '—'; position: absolute; left: 0; color: var(--accent); font-size: 0.75rem; top: 0.28rem; }
+
+    /* SKILLS */
+    .skills-columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+    .skills-group-title { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--line); }
+    .skills-list { list-style: none; }
+    .skills-list li { font-size: 0.88rem; color: var(--muted); padding: 0.32rem 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; transition: color 0.2s; }
+    .skills-list li:hover { color: var(--ink); }
+    .skill-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--line); transition: background 0.2s; flex-shrink: 0; }
+    .skills-list li:hover .skill-dot { background: var(--accent); }
+
+    /* EDUCATION */
+    .edu-item { display: grid; grid-template-columns: 150px 1fr; gap: 2rem; padding: 2rem 0; border-top: 1px solid var(--line); }
+    .edu-item:last-child { border-bottom: 1px solid var(--line); }
+    .edu-year { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+    .edu-degree { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 400; margin-bottom: 0.2rem; }
+    .edu-school { font-size: 0.82rem; color: var(--muted); }
+
+    /* LANGUAGES */
+    .lang-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+    .lang-card { background: var(--white); border: 1px solid var(--line); padding: 1.5rem 1.2rem; text-align: center; border-radius: 2px; transition: border-color 0.3s; }
+    .lang-card:hover { border-color: var(--accent); }
+    .lang-name { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 300; margin-bottom: 0.3rem; }
+    .lang-level { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+
+    /* CONTACT */
+    #contact-section { background: var(--bg2); border-top: 1px solid var(--line); }
+    .contact-inner { max-width: 1000px; margin: 0 auto; padding: 5rem 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .contact-inner.visible { opacity: 1; transform: none; }
+    .contact-blurb { font-size: 0.92rem; color: var(--muted); line-height: 1.85; margin-top: 1.2rem; }
+    .contact-details { display: flex; flex-direction: column; gap: 1.4rem; padding-top: 0.5rem; }
+    .contact-item-label { font-size: 0.66rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.15rem; display: block; }
+    .contact-item-value { font-size: 0.92rem; color: var(--ink); }
+
+    /* FOOTER */
+    footer { text-align: center; padding: 1.8rem; font-size: 0.7rem; letter-spacing: 0.1em; color: var(--muted); }
+
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; flex-direction: column; gap: 1rem; position: absolute; top: 100%; left: 0; right: 0; background: rgba(245,240,232,0.98); padding: 1.5rem 2rem; border-bottom: 1px solid var(--line); }
+      .nav-links.open { display: flex; }
+      .nav-toggle { display: flex; }
+      #hero, .section-wrap { padding-left: 1.5rem; padding-right: 1.5rem; }
+      hr.full-rule { margin: 0 1.5rem; }
+      .strengths-grid { grid-template-columns: 1fr; }
+      .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+      .skills-columns { grid-template-columns: 1fr; gap: 2rem; }
+      .lang-grid { grid-template-columns: repeat(2, 1fr); }
+      .edu-item { grid-template-columns: 1fr; gap: 0.4rem; }
+      .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; padding: 4rem 1.5rem; }
+      .hero-contact { flex-direction: column; gap: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar">
+    <div class="nav-logo">Athina Kolaiti</div>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact-section">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section id="hero">
+    <p class="hero-eyebrow">Digital Marketing &amp; Strategy</p>
+    <h1 class="hero-name">Athina<br><span>Kolaiti</span></h1>
+    <p class="hero-title">Master's Candidate &nbsp;·&nbsp; Project Manager &nbsp;·&nbsp; Business Strategist</p>
+    <div class="hero-divider"></div>
+    <p class="hero-intro">I am a Master's candidate in Digital Marketing &amp; Business Transformation with a background in Senior Project Management and Business Administration. I specialise in bridging the gap between high-level strategy and digital execution.</p>
+    <a href="#experience" class="hero-cta">View my work &nbsp;→</a>
+    <div class="hero-contact">
+      <a href="mailto:athinakoryd@gmail.com">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+        athinakoryd@gmail.com
+      </a>
+      <a href="tel:+306977058299">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.5 12a19.79 19.79 0 0 1-3-8.65A2 2 0 0 1 3.5 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.88a16 16 0 0 0 6.29 6.29l1.22-1.22a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        +30 697 705 8299
+      </a>
+      <a href="tel:+393520442465">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.5 12a19.79 19.79 0 0 1-3-8.65A2 2 0 0 1 3.5 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.88a16 16 0 0 0 6.29 6.29l1.22-1.22a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        +39 352 044 2465
+      </a>
+    </div>
+  </section>
+
+  <hr class="full-rule"/>
+
+  <div id="about" class="section-wrap">
+    <div class="section-header">
+      <p class="section-label">About</p>
+      <h2 class="section-title">Strategy meets<br><em style="font-family:'Cormorant Garamond',serif;font-style:italic;">digital execution</em></h2>
+    </div>
+    <p style="color:var(--muted);font-size:0.97rem;max-width:660px;line-height:1.9;margin-bottom:0.8rem;">My expertise lies in market research, data-driven project management, and client relationship strategy. Having managed complex, end-to-end projects in fast-paced global environments, I am now focused on leveraging these skills to drive brand growth and digital transformation.</p>
+    <p style="color:var(--muted);font-size:0.97rem;max-width:660px;line-height:1.9;">I am currently seeking opportunities to apply my strategic background to a dynamic Digital Marketing role. Let's connect!</p>
+    <div class="strengths-grid">
+      <div class="strength-card"><div class="strength-icon">📊</div><p class="strength-title">Digital Strategy</p><p class="strength-desc">Data analysis, business transformation, and growth marketing.</p></div>
+      <div class="strength-card"><div class="strength-icon">🔍</div><p class="strength-title">Strategic Research</p><p class="strength-desc">Expert market intelligence and audience segmentation.</p></div>
+      <div class="strength-card"><div class="strength-icon">🎯</div><p class="strength-title">Leadership</p><p class="strength-desc">End-to-end project execution and team mentoring.</p></div>
+      <div class="strength-card"><div class="strength-icon">🌍</div><p class="strength-title">Multilingual</p><p class="strength-desc">Professional fluency in Greek and English, plus Italian &amp; German.</p></div>
+    </div>
+  </div>
+
+  <hr class="full-rule"/>
+
+  <div id="experience" class="section-wrap">
+    <div class="section-header">
+      <p class="section-label">Experience</p>
+      <h2 class="section-title">Work history</h2>
+    </div>
+    <div>
+      <div class="exp-item">
+        <div><p class="exp-date">Apr 2024 – Oct 2025</p><p class="exp-company">Dialectica</p></div>
+        <div>
+          <p class="exp-role">Project Manager / Senior Associate</p>
+          <ul class="exp-bullets">
+            <li>Led end-to-end execution of expert requests while managing timelines, quality, and internal coordination.</li>
+            <li>Communicated with clients to understand needs, build long-term relationships, and provide strategic project guidance.</li>
+            <li>Sourced, screened, and matched the most relevant experts, negotiating compensation and ensuring alignment with project budgets.</li>
+            <li>Created cost-effective expert packages that fit client financial limitations while maximising project value.</li>
+            <li>Managed and mentored 1–2 junior associates on larger projects to ensure smooth delivery and consistent performance.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div><p class="exp-date">Sep 2023 – Mar 2024</p><p class="exp-company">Dialectica</p></div>
+        <div>
+          <p class="exp-role">Sales Associate</p>
+          <ul class="exp-bullets">
+            <li>Supported the sales team in client outreach and relationship management.</li>
+            <li>Identified and qualified new business opportunities aligned with company growth targets.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div><p class="exp-date">May 2022 – Oct 2022</p><p class="exp-company">Welcome Pickups</p></div>
+        <div>
+          <p class="exp-role">Customer Agent Internship</p>
+          <ul class="exp-bullets">
+            <li>Efficient communication and problem-solving with clients and stakeholders across a global network of 90 cities (customer satisfaction 8.3/10).</li>
+            <li>Managed CRM software and handled approx. 60 emails and 30 calls per day via Intercom and Aircall.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="full-rule"/>
+
+  <div id="skills" class="section-wrap">
+    <div class="section-header">
+      <p class="section-label">Skills</p>
+      <h2 class="section-title">Core competencies</h2>
+    </div>
+    <div class="skills-columns">
+      <div>
+        <p class="skills-group-title">Professional</p>
+        <ul class="skills-list">
+          <li>Communication <span class="skill-dot"></span></li>
+          <li>Negotiation <span class="skill-dot"></span></li>
+          <li>Problem-solving <span class="skill-dot"></span></li>
+          <li>Organisation &amp; Time Mgmt <span class="skill-dot"></span></li>
+          <li>Cultural Awareness <span class="skill-dot"></span></li>
+          <li>Client Relationship Strategy <span class="skill-dot"></span></li>
+        </ul>
+      </div>
+      <div>
+        <p class="skills-group-title">Digital &amp; Tools</p>
+        <ul class="skills-list">
+          <li>Digital Marketing Strategy <span class="skill-dot"></span></li>
+          <li>Market Research &amp; Analysis <span class="skill-dot"></span></li>
+          <li>CRM Software <span class="skill-dot"></span></li>
+          <li>Intercom &amp; Aircall <span class="skill-dot"></span></li>
+          <li>Microsoft Office Suite <span class="skill-dot"></span></li>
+          <li>Data-Driven Reporting <span class="skill-dot"></span></li>
+        </ul>
+      </div>
+      <div>
+        <p class="skills-group-title">Leadership</p>
+        <ul class="skills-list">
+          <li>Project Management <span class="skill-dot"></span></li>
+          <li>Team Mentoring <span class="skill-dot"></span></li>
+          <li>End-to-End Delivery <span class="skill-dot"></span></li>
+          <li>Budget Management <span class="skill-dot"></span></li>
+          <li>Stakeholder Management <span class="skill-dot"></span></li>
+          <li>Strategic Planning <span class="skill-dot"></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <hr class="full-rule"/>
+
+  <div id="education" class="section-wrap">
+    <div class="section-header">
+      <p class="section-label">Education</p>
+      <h2 class="section-title">Academic background</h2>
+    </div>
+    <div>
+      <div class="edu-item">
+        <div><p class="edu-year">2025</p></div>
+        <div><p class="edu-degree">Master's Degree — Digital Marketing &amp; Business Transformation</p><p class="edu-school">Rome Business School</p></div>
+      </div>
+      <div class="edu-item">
+        <div><p class="edu-year">2018 – 2023</p></div>
+        <div><p class="edu-degree">Bachelor's Degree — Business Administration</p><p class="edu-school">University of Thessaly</p></div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="full-rule"/>
+
+  <div id="languages" class="section-wrap">
+    <div class="section-header">
+      <p class="section-label">Languages</p>
+      <h2 class="section-title">Communication</h2>
+    </div>
+    <div class="lang-grid">
+      <div class="lang-card"><p class="lang-name">Greek</p><p class="lang-level">Native</p></div>
+      <div class="lang-card"><p class="lang-name">English</p><p class="lang-level">C2 — Professional</p></div>
+      <div class="lang-card"><p class="lang-name">Italian</p><p class="lang-level">B2 — Intermediate</p></div>
+      <div class="lang-card"><p class="lang-name">German</p><p class="lang-level">B1 — Intermediate</p></div>
+    </div>
+  </div>
+
+  <section id="contact-section">
+    <div class="contact-inner" id="contact-inner">
+      <div>
+        <p class="section-label">Get in touch</p>
+        <h2 class="section-title">Let's connect</h2>
+        <p class="contact-blurb">I am currently open to new opportunities in Digital Marketing and Business Strategy. Whether you have a role in mind or simply want to connect, I would love to hear from you.</p>
+      </div>
+      <div class="contact-details">
+        <div><span class="contact-item-label">Email</span><span class="contact-item-value">athinakoryd@gmail.com</span></div>
+        <div><span class="contact-item-label">Phone (Greece)</span><span class="contact-item-value">+30 697 705 8299</span></div>
+        <div><span class="contact-item-label">Phone (Italy)</span><span class="contact-item-value">+39 352 044 2465</span></div>
+        <div><span class="contact-item-label">Location</span><span class="contact-item-value">Rome, Italy</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer><p>© 2025 Athina Kolaiti &nbsp;·&nbsp; Designed with care</p></footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 40); });
+
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    navToggle.addEventListener('click', () => { navLinks.classList.toggle('open'); });
+    navLinks.querySelectorAll('a').forEach(a => { a.addEventListener('click', () => navLinks.classList.remove('open')); });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.section-wrap, .contact-inner').forEach(el => observer.observe(el));
+
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', e => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      });
+    });
+  </script>
+</body>
+</html>
